@@ -1,4 +1,4 @@
-import { Search, User, Home, Film, Newspaper, Leaf, Globe, Zap, Menu, Heart, Briefcase, Trophy, ChevronDown } from "lucide-react";
+import { Search, User, Film, Newspaper, Leaf, Globe, Zap, Menu, Heart, Briefcase, Trophy, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
@@ -76,7 +76,7 @@ export function Header() {
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-[#006343] bg-[#006343] backdrop-blur supports-[backdrop-filter]:bg-[#006343]/95">
-            <div className="flex h-34 items-center px-4 lg:px-8 gap-4 max-w-[1920px] mx-auto">
+            <div className="flex h-34 items-center px-4 md:px-8 lg:px-12 gap-4 max-w-7xl mx-auto w-full">
                 {/* Logo */}
                 <Link to="/" className="flex items-center">
                     <img

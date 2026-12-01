@@ -2,10 +2,9 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useVideo, useTrendingVideos } from "@/hooks/useVideos";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Share2, ThumbsUp, MessageCircle } from "lucide-react";
+import { Share2, ExternalLink } from "lucide-react";
 
 const VideoDetail = () => {
   const { id } = useParams();
@@ -84,11 +83,16 @@ const VideoDetail = () => {
   }
 
   const recos = recommendations.filter((v) => v.id !== video.id).slice(0, 5);
+  const isShort = video.format === "short";
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
       {/* Video Player */}
-      <div className="relative aspect-video bg-black rounded-none shadow-2xl overflow-hidden">
+      <div
+        className={`relative bg-black rounded-none shadow-2xl overflow-hidden ${
+          isShort ? "aspect-[9/16] max-w-[380px] mx-auto rounded-2xl" : "aspect-video"
+        }`}
+      >
         {video.videoUrl && !playerError ? (
           <iframe
             src={video.videoUrl}
@@ -129,35 +133,24 @@ const VideoDetail = () => {
                 • {video.date} {video.views && `• ${video.views} vues`}
               </span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none" style={{ color: '#FF8400' }}>
-              {video.title}
-            </h1>
+            {!isShort && (
+              <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none" style={{ color: '#FF8400' }}>
+                {video.title}
+              </h1>
+            )}
             <p className="text-xl text-muted-foreground leading-relaxed">
               {video.description || "Aucune description disponible pour cette vidéo."}
             </p>
           </div>
 
-          <div className="flex items-center gap-4 border-y border-border py-4">
-            <Avatar className="w-12 h-12">
-              <AvatarImage src="https://github.com/shadcn.png" />
-              <AvatarFallback>PR</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-              <h3 className="font-bold text-lg">Prisme Media</h3>
-              <p className="text-sm text-muted-foreground">1,2M Abonnés</p>
-            </div>
-            <Button className="rounded-full font-bold bg-white text-black hover:bg-gray-200">
-              S'abonner
-            </Button>
-          </div>
-
-          <div className="flex gap-4">
-            <Button variant="secondary" className="rounded-full gap-2">
-              <ThumbsUp className="w-4 h-4" /> J'aime
-            </Button>
-            <Button variant="secondary" className="rounded-full gap-2">
-              <MessageCircle className="w-4 h-4" /> Commentaire
-            </Button>
+          <div className="flex flex-wrap gap-4 border-t border-border pt-6">
+            {video.youtubeUrl && (
+              <Button asChild className="rounded-full gap-2 bg-[#FF0000] text-white hover:bg-[#CC0000]">
+                <a href={video.youtubeUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="w-4 h-4" /> Regarder sur YouTube
+                </a>
+              </Button>
+            )}
             <Button variant="secondary" className="rounded-full gap-2 ml-auto">
               <Share2 className="w-4 h-4" /> Partager
             </Button>
@@ -181,9 +174,11 @@ const VideoDetail = () => {
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-bold text-sm leading-tight line-clamp-2 group-hover:text-primary transition-colors">
-                    {v.title}
-                  </h4>
+                  {v.format !== "short" && (
+                    <h4 className="font-bold text-sm leading-tight line-clamp-2 group-hover:text-primary transition-colors">
+                      {v.title}
+                    </h4>
+                  )}
                   <p className="text-xs text-muted-foreground mt-1">
                     {v.category} • {v.date}
                   </p>

@@ -2,9 +2,31 @@ import { useParams } from "react-router-dom";
 import { VideoGrid } from "@/components/video/VideoGrid";
 import { useVideosByCategory } from "@/hooks/useVideos";
 
+const CATEGORY_LABELS: Record<string, string> = {
+  afrique: "Afrique",
+  international: "International",
+  culture: "Culture",
+  environnement: "Environnement",
+  technologie: "Technologie",
+  sante: "Santé",
+  economie: "Économie",
+  sports: "Sports",
+  "sous-le-prisme": "SOUS LE PRISME",
+  "prisme-infos": "PRISME INFOS",
+  "prisme-stories": "PRISME STORIES",
+  "prisme-tendances": "PRISME TENDANCES",
+  "prisme-joj": "PRISME JOJ",
+  "prisme-sport": "PRISME SPORT",
+};
+
 const Category = () => {
   const { slug } = useParams();
-  const categoryTitle = slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : "Videos";
+  const categoryTitle = slug
+    ? CATEGORY_LABELS[slug.toLowerCase()] ??
+      slug
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+    : "Vidéos";
 
   const { data: videos = [], isLoading } = useVideosByCategory(slug);
 

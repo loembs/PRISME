@@ -91,6 +91,10 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "Neue Haas Grotesk Display Pro", system-ui, sans-serif;
@@ -107,14 +111,29 @@
   }
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   .hover-lift {
-    @apply transition-all duration-300 ease-out;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .hover-lift:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px -12px hsl(0 0% 0% / 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px -12px hsl(0 0% 0% / 0.22);
   }
 
   .line-clamp-2 {

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Youtube, Mail } from "lucide-react";
+import { Instagram, Youtube, Mail } from "lucide-react";
 
 export function Footer() {
     const currentYear = new Date().getFullYear();
@@ -11,11 +11,13 @@ export function Footer() {
             { label: "Carrières", href: "/careers" },
             { label: "Contact", href: "/contact" },
         ],
-        "Catégories": [
-            { label: "Documentaires", href: "/category/documentaires" },
-            { label: "Actualités", href: "/category/actualites" },
-            { label: "Nature", href: "/category/nature" },
-            { label: "Culture", href: "/category/culture" },
+        "Rubriques": [
+            { label: "Sous le Prisme", href: "/category/sous-le-prisme" },
+            { label: "Prisme Infos", href: "/category/prisme-infos" },
+            { label: "Prisme Stories", href: "/category/prisme-stories" },
+            { label: "Prisme Tendances", href: "/category/prisme-tendances" },
+            { label: "Prisme JOJ", href: "/category/prisme-joj" },
+            { label: "Prisme Sport", href: "/category/prisme-sport" },
         ],
         "Légal": [
             { label: "Conditions d'utilisation", href: "/terms" },
@@ -26,15 +28,13 @@ export function Footer() {
     };
 
     const socialLinks = [
-        { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-        { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-        { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-        { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
+        { icon: Instagram, href: "https://www.instagram.com/primes_medias/", label: "Instagram" },
+        { icon: Youtube, href: "https://www.youtube.com/@PrismeMedias", label: "YouTube" },
     ];
 
     return (
         <footer className="w-full bg-background border-t border-border mt-20">
-            <div className="max-w-[1920px] mx-auto px-4 md:px-8 py-16">
+            <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-16">
                 {/* Main Footer Content */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
                     {/* Brand Section */}
@@ -56,7 +56,7 @@ export function Footer() {
                             <input
                                 type="email"
                                 placeholder="Votre email"
-                                className="flex-1 bg-secondary border border-border rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-background transition-all"
+                                className="flex-1 bg-secondary border border-border rounded-full px-5 py-3 text-sm text-white placeholder:text-white/90 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
                             />
                             <button className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
                                 <Mail className="w-4 h-4" />

@@ -10,8 +10,8 @@ interface TrendingVideoCardProps {
 
 export function TrendingVideoCard({ video, rank }: TrendingVideoCardProps) {
     return (
-        <div className="group cursor-pointer flex flex-col gap-3 w-full">
-            <div className="relative aspect-video overflow-hidden rounded-xl bg-muted">
+        <div className="group cursor-pointer flex flex-col gap-3 w-full transition-transform duration-300 ease-out hover:-translate-y-1.5">
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-muted shadow-sm group-hover:shadow-xl transition-shadow duration-300">
                 {/* Rank Badge */}
                 <div className="absolute top-3 left-3 z-10">
                     <div className="bg-primary text-black w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shadow-md">
@@ -48,11 +48,15 @@ export function TrendingVideoCard({ video, rank }: TrendingVideoCardProps) {
                         {video.title}
                     </h3>
                     <div className="flex items-center gap-2 mt-2 text-[10px] text-gray-300 font-medium">
-                        <span className="flex items-center gap-1">
-                            <span className="w-3 h-3 border border-white/30 rounded-full flex items-center justify-center text-[7px]">👁</span>
-                            {video.views}
-                        </span>
-                        <span>•</span>
+                        {video.views && (
+                            <>
+                                <span className="flex items-center gap-1">
+                                    <span className="w-3 h-3 border border-white/30 rounded-full flex items-center justify-center text-[7px]">👁</span>
+                                    {video.views}
+                                </span>
+                                <span>•</span>
+                            </>
+                        )}
                         <span>{video.date}</span>
                     </div>
                 </div>
